@@ -1,5 +1,8 @@
 # Penguin - FastAPI ML Project Scaffolder
 
+[![Crates.io](https://img.shields.io/crates/v/penguin-ml.svg)](https://crates.io/crates/penguin-ml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A production-ready Rust CLI tool that scaffolds modern, fully-functional FastAPI-based machine learning APIs with built-in templates, automatic dependency management, and smart project initialization.
 
 ## Features
@@ -37,26 +40,48 @@ A production-ready Rust CLI tool that scaffolds modern, fully-functional FastAPI
   - Automatic venv + dependency setup
   - Validates project structure
 
-## Installation
+---
 
-### Option 1: From Source (Recommended for Development)
+## Get Started Instantly
 
 ```bash
-git clone <repository-url>
-cd penguin
-cargo install --path .
+cargo install penguin-ml
+penguin new my-detector --template minimal --framework torch
+cd my-detector && source venv/bin/activate && python src/main.py
 ```
 
-### Option 2: Binary File
+Visit `http://localhost:8000/docs` to see your API!
+
+---
+
+## Installation
+
+### Option 1: From Crates.io (Recommended)
 
 ```bash
-chmod +x target/release/penguin
-mv target/release/penguin ~/.local/bin/  # or /usr/local/bin/
+cargo install penguin-ml
 ```
 
 Then verify installation:
 ```bash
 penguin --help
+```
+
+### Option 2: From Source
+
+```bash
+git clone https://github.com/yourusername/penguin
+cd penguin
+cargo install --path .
+```
+
+### Option 3: Download Pre-built Binary
+
+Download the latest release from [GitHub Releases](https://github.com/yourusername/penguin/releases):
+
+```bash
+chmod +x penguin
+mv penguin ~/.local/bin/  # or /usr/local/bin/
 ```
 
 ## Quick Start
@@ -526,7 +551,7 @@ pip install -r requirements.txt
 ### Build from Source
 
 ```bash
-git clone <repo>
+git clone https://github.com/yourusername/penguin
 cd penguin
 cargo build --release
 ```
@@ -538,6 +563,21 @@ Binary will be at: `target/release/penguin`
 ```bash
 cargo test
 ```
+
+### Publishing to Crates.io
+
+The project is already published on [crates.io](https://crates.io/crates/penguin-ml):
+
+```bash
+# Install from crates.io
+cargo install penguin-ml
+
+# To publish updates:
+# 1. Update version in Cargo.toml
+# 2. cargo publish
+```
+
+Current version: **v0.1.0** ([penguin-ml on crates.io](https://crates.io/crates/penguin-ml))
 
 ### Contributing
 
