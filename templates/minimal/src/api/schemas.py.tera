@@ -1,0 +1,23 @@
+"""
+{{ project_name }} - Pydantic Schemas
+"""
+from pydantic import BaseModel, Field
+from typing import Any, Dict, List
+
+
+class HealthResponse(BaseModel):
+    """Health check response."""
+    status: str = Field(..., description="Health status")
+    message: str = Field(..., description="Status message")
+
+
+class PredictionRequest(BaseModel):
+    """Prediction request schema."""
+    data: str = Field(..., description="Input data for prediction")
+
+
+class PredictionResponse(BaseModel):
+    """Prediction response schema."""
+    success: bool = Field(..., description="Whether prediction was successful")
+    results: Any = Field(..., description="Prediction results")
+    message: str = Field(..., description="Response message")

@@ -1,0 +1,66 @@
+"""
+{{ project_name }} - Async Queue-Based FastAPI Application
+"""
+from contextlib import asynccontextmanager
+import asyncio
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.routes import router as api_router
+from core.config import settings
+from core.job_queue import JobQueue
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Lifespan context manager."""
+    # Startup
+    print("🚀 Starting async job queue...")
+    job_queue = JobQueue()
+    app.state.job_queue = job_queue
+    
+    # Start background task processor
+    app.state.processor_task = asyncio.create_task(job_queue.process_jobs())
+    print("✅ Job queue started")
+    
+    yield
+    
+    # Shutdown
+    print("🛑 Shutting down...")
+    job_queue.stop()
+    if hasattr(app.state, 'processor_task'):
+        app.state.processor_task.cancel()
+    print("✅ Cleanup complete")
+
+
+def create_app() -> FastAPI:
+    """Application factory function."""
+    app = FastAPI(
+        title="{{ project_name }}",
+        description="Async Queue-Based ML API",
+        version="1.0.0",
+        lifespan=lifespan
+    )
+    
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    
+    app.include_router(api_router, prefix="/api")
+    
+    @app.get("/")
+    async def root():
+        """Root endpoint."""
+        return {
+            "message": "{{ project_name }} Async Queue API",
+            "version": "1.0.0"
+        }
+    
+    return app
+
+
+app = create_app()

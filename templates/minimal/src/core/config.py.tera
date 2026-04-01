@@ -1,0 +1,28 @@
+"""
+{{ project_name }} - Configuration
+"""
+from pydantic_settings import BaseSettings
+from typing import List
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+    
+    # App
+    app_name: str = "{{ project_name }}"
+    debug: bool = False
+    
+    # Model
+    model_name: str = "model_1"
+    model_path: str = "models/model_1"
+    
+    # API
+    cors_origins: List[str] = ["*"]
+    
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = False
+
+
+settings = Settings()

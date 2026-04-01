@@ -1,0 +1,43 @@
+"""
+{{ project_name }} - API Routes
+"""
+from fastapi import APIRouter, HTTPException, UploadFile, File, BackgroundTasks
+from fastapi.responses import JSONResponse
+from PIL import Image
+import io
+
+from api.schemas import HealthResponse, PredictionRequest, PredictionResponse
+
+router = APIRouter()
+
+
+@router.get("/health", response_model=HealthResponse)
+async def health_check():
+    """Health check endpoint."""
+    return HealthResponse(status="healthy", message="API is running")
+
+
+@router.post("/predict", response_model=PredictionResponse)
+async def predict(request: PredictionRequest):
+    """
+    Run inference on input data.
+    
+    Args:
+        request: Input data for prediction
+        
+    Returns:
+        PredictionResponse with results
+    """
+    try:
+        from app import app
+        
+        model = app.state.model
+        results = model.predict(request.data)
+        
+        return PredictionResponse(
+            success=True,
+            results=results,
+            message="Prediction successful"
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

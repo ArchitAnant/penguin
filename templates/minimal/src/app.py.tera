@@ -1,0 +1,65 @@
+"""
+{{ project_name }} - FastAPI Application Factory
+"""
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.routes import router as api_router
+from core.config import settings
+from models.model_1.inference import Model
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Lifespan context manager for app startup/shutdown.
+    """
+    # Startup
+    print("🚀 Loading models...")
+    model = Model(settings.model_name)
+    app.state.model = model
+    print("✅ Models loaded successfully")
+    
+    yield
+    
+    # Shutdown
+    print("🛑 Shutting down...")
+    if hasattr(app.state, 'model'):
+        del app.state.model
+    print("✅ Cleanup complete")
+
+
+def create_app() -> FastAPI:
+    """
+    Application factory function.
+    """
+    app = FastAPI(
+        title="{{ project_name }}",
+        description="ML API built with FastAPI",
+        version="1.0.0",
+        lifespan=lifespan
+    )
+    
+    # CORS middleware
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    
+    # Include routers
+    app.include_router(api_router, prefix="/api")
+    
+    @app.get("/")
+    async def root():
+        """Root endpoint."""
+        return {"message": "{{ project_name }} API", "version": "1.0.0"}
+    
+    return app
+
+
+# Create app instance for uvicorn
+app = create_app()

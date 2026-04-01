@@ -1,0 +1,31 @@
+"""
+{{ project_name }} - Configuration
+"""
+from pydantic_settings import BaseSettings
+from typing import List, Dict
+
+
+class Settings(BaseSettings):
+    """Application settings."""
+    
+    # App
+    app_name: str = "{{ project_name }}"
+    debug: bool = False
+    
+    # Models
+    models_dir: str = "models"
+    available_models: Dict[str, Dict[str, str]] = {
+        "detector_1": {"path": "models/detector_1"},
+        "detector_2": {"path": "models/detector_2"}
+    }
+    
+    # API
+    cors_origins: List[str] = ["*"]
+    
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = False
+
+
+settings = Settings()

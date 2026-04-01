@@ -1,0 +1,19 @@
+[package]
+name = "penguin"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "penguin"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+dialoguer = "0.11"
+indicatif = "0.17"
+tera = "1"
+rust-embed = "8"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+colored = "2"

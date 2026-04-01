@@ -1,0 +1,32 @@
+"""
+{{ project_name }} - Configuration
+"""
+from pydantic_settings import BaseSettings
+from typing import List
+
+
+class Settings(BaseSettings):
+    """Application settings."""
+    
+    # App
+    app_name: str = "{{ project_name }}"
+    debug: bool = False
+    
+    # Queue
+    max_queue_size: int = 1000
+    worker_threads: int = 4
+    job_timeout: int = 300  # 5 minutes
+    
+    # Redis (optional)
+    redis_url: str = "redis://localhost:6379/0"
+    
+    # API
+    cors_origins: List[str] = ["*"]
+    
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = False
+
+
+settings = Settings()

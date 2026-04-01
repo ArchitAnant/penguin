@@ -1,0 +1,88 @@
+"""
+{{ project_name }} - Job Queue
+In-memory job queue for async inference.
+
+For production, consider using Redis or RabbitMQ.
+"""
+import asyncio
+from typing import Dict, Optional, List
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class JobQueue:
+    """
+    In-memory job queue with async processing.
+    
+    In production, replace this with Redis or RabbitMQ.
+    """
+    
+    def __init__(self):
+        """Initialize the job queue."""
+        self.queue: asyncio.Queue = asyncio.Queue()
+        self.jobs: Dict[str, Dict] = {}
+        self.running = True
+    
+    def enqueue(self, job: Dict):
+        """
+        Add a job to the queue.
+        
+        Args:
+            job: Job dictionary with id and data
+        """
+        self.jobs[job["id"]] = job
+        asyncio.create_task(self.queue.put(job))
+        logger.info(f"Job {job['id']} enqueued")
+    
+    def get_job(self, job_id: str) -> Optional[Dict]:
+        """
+        Get job by ID.
+        
+        Args:
+            job_id: Job ID
+            
+        Returns:
+            Job dictionary or None
+        """
+        return self.jobs.get(job_id)
+    
+    async def process_jobs(self):
+        """
+        Background task to process queued jobs.
+        This is where actual inference happens.
+        """
+        logger.info("Job processor started")
+        
+        while self.running:
+            try:
+                # Add timeout to avoid blocking forever
+                job = await asyncio.wait_for(self.queue.get(), timeout=1.0)
+                
+                logger.info(f"Processing job {job['id']}")
+                job["status"] = "processing"
+                
+                # TODO: Run actual inference here
+                # For now, simulate with a delay
+                await asyncio.sleep(1)
+                
+                job["status"] = "completed"
+                job["result"] = {
+                    "input": job["data"],
+                    "prediction": "sample_output",
+                    "confidence": 0.95
+                }
+                
+                logger.info(f"Job {job['id']} completed")
+            except asyncio.TimeoutError:
+                # No job in queue, continue waiting
+                continue
+            except Exception as e:
+                logger.error(f"Error processing job: {e}")
+                if 'job' in locals():
+                    job["status"] = "failed"
+                    job["error"] = str(e)
+    
+    def stop(self):
+        """Stop the job processor."""
+        self.running = False

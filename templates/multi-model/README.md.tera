@@ -1,0 +1,61 @@
+# {{ project_name }}
+
+A multi-model FastAPI-based ML API project.
+
+## Features
+
+- Multiple model support with central registry
+- `/api/models` endpoint to list available models
+- `/api/predict/{model_name}` for per-model inference
+- Shared preprocessing pipeline
+
+## Getting Started
+
+### Installation
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### Running
+
+```bash
+python src/main.py
+```
+
+## API Endpoints
+
+- `GET /` - Root
+- `GET /api/health` - Health check
+- `GET /api/models` - List available models
+- `POST /api/predict/{model_name}` - Run inference with specific model
+
+## Adding Models
+
+1. Create a new directory under `src/models/`
+2. Add your model files
+3. Update `core/config.py` to register the model
+4. Restart the application
+
+## Project Structure
+
+```
+{{ project_name }}/
+├── src/
+│   ├── main.py
+│   ├── app.py
+│   ├── api/
+│   │   ├── routes.py
+│   │   └── schemas.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── model_registry.py
+│   └── models/
+├── requirements.txt
+├── .env.example
+├── Dockerfile
+└── README.md
+```

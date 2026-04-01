@@ -1,0 +1,84 @@
+# {{ project_name }}
+
+An async queue-based FastAPI ML API for long-running inference tasks.
+
+## Features
+
+- **Queue-based inference** for long-running tasks
+- **Job tracking** with unique IDs
+- **Async/await** throughout for efficient resource usage
+- **Background job processing** with configurable workers
+- **Redis-ready** for production deployments
+
+## Getting Started
+
+### Installation
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### Running
+
+```bash
+# Start the API server
+python src/main.py
+```
+
+## API Endpoints
+
+- `GET /api/health` - Health check
+- `POST /api/submit-job` - Submit inference job
+- `GET /api/job-status/{job_id}` - Check job status
+- `GET /api/results/{job_id}` - Get job results
+
+## Usage Example
+
+```bash
+# Submit a job
+curl -X POST http://localhost:8000/api/submit-job \
+  -H "Content-Type: application/json" \
+  -d '{"data": "input_data"}'
+
+# Response: {"job_id": "uuid", "status_url": "...", "result_url": "..."}
+
+# Check status
+curl http://localhost:8000/api/job-status/{job_id}
+
+# Get results (when completed)
+curl http://localhost:8000/api/results/{job_id}
+```
+
+## Project Structure
+
+```
+{{ project_name }}/
+├── src/
+│   ├── main.py
+│   ├── app.py
+│   ├── api/
+│   │   ├── routes.py
+│   │   └── schemas.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── job_queue.py
+│   └── workers/
+│       └── inference.py
+├── requirements.txt
+├── .env.example
+├── Dockerfile
+└── README.md
+```
+
+## Production Deployment
+
+For production use:
+
+1. Replace in-memory queue with Redis
+2. Use separate worker processes for inference
+3. Add task persistence
+4. Set up monitoring and logging
+5. Configure auto-scaling based on queue depth

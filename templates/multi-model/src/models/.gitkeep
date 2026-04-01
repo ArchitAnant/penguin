@@ -1,0 +1,8 @@
+"""
+{{ project_name }} - Model Directory
+Placeholder for model files.
+
+Add your model files here in subdirectories:
+- models/detector_1/  → Model 1 files
+- models/detector_2/  → Model 2 files
+"""

@@ -1,0 +1,34 @@
+"""
+{{ project_name }} - Worker
+Background worker for processing inference jobs.
+
+This is a stub for implementing actual inference logic.
+"""
+import logging
+import asyncio
+
+logger = logging.getLogger(__name__)
+
+
+async def process_inference(job_data):
+    """
+    Process inference job.
+    
+    Args:
+        job_data: Input data for inference
+        
+    Returns:
+        Prediction results
+    """
+    logger.info(f"Processing inference for: {job_data}")
+    
+    # TODO: Implement actual inference
+    # Example: Load model, run prediction, return results
+    
+    await asyncio.sleep(1)  # Simulate processing
+    
+    return {
+        "prediction": "sample_output",
+        "confidence": 0.95,
+        "metadata": {}
+    }

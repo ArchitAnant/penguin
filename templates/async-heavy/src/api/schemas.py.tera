@@ -1,0 +1,38 @@
+"""
+{{ project_name }} - Schemas
+"""
+from pydantic import BaseModel, Field
+from typing import Any, Optional
+
+
+class HealthResponse(BaseModel):
+    """Health check response."""
+    status: str = Field(..., description="Health status")
+    message: str = Field(..., description="Status message")
+
+
+class JobSubmitRequest(BaseModel):
+    """Job submission request."""
+    data: str = Field(..., description="Input data for inference")
+
+
+class JobSubmitResponse(BaseModel):
+    """Job submission response."""
+    job_id: str = Field(..., description="Unique job ID")
+    message: str = Field(..., description="Response message")
+    status_url: str = Field(..., description="URL to check job status")
+    result_url: str = Field(..., description="URL to retrieve results")
+
+
+class JobStatusResponse(BaseModel):
+    """Job status response."""
+    job_id: str = Field(..., description="Job ID")
+    status: str = Field(..., description="Current status: queued, processing, completed, failed")
+    created_at: str = Field(..., description="Job creation timestamp")
+
+
+class JobResultResponse(BaseModel):
+    """Job result response."""
+    job_id: str = Field(..., description="Job ID")
+    status: str = Field(..., description="Job status")
+    results: Any = Field(..., description="Inference results")

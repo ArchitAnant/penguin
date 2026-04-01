@@ -1,0 +1,35 @@
+"""
+{{ project_name }} - Model Utilities
+Utility functions for the model.
+"""
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+def preprocess(raw_input):
+    """
+    Preprocess input data before inference.
+    
+    Args:
+        raw_input: Raw input data
+        
+    Returns:
+        Preprocessed data ready for model inference
+    """
+    # TODO: Implement preprocessing logic
+    return raw_input
+
+
+def postprocess(raw_output):
+    """
+    Postprocess model output for API response.
+    
+    Args:
+        raw_output: Raw output from model
+        
+    Returns:
+        Postprocessed output for API response
+    """
+    # TODO: Implement postprocessing logic
+    return raw_output

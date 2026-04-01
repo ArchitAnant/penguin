@@ -1,0 +1,131 @@
+"""
+{{ project_name }} - Async Routes
+Queue-based inference endpoints.
+"""
+from fastapi import APIRouter, HTTPException
+from uuid import uuid4
+import logging
+
+from api.schemas import (
+    HealthResponse,
+    JobSubmitRequest,
+    JobSubmitResponse,
+    JobStatusResponse,
+    JobResultResponse
+)
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+
+
+@router.get("/health", response_model=HealthResponse)
+async def health_check():
+    """Health check endpoint."""
+    return HealthResponse(status="healthy", message="Queue API is running")
+
+
+@router.post("/submit-job", response_model=JobSubmitResponse)
+async def submit_job(request: JobSubmitRequest):
+    """
+    Submit a new inference job.
+    
+    Args:
+        request: Job submission request
+        
+    Returns:
+        Job ID for tracking
+    """
+    try:
+        from app import app
+        
+        job_queue = app.state.job_queue
+        job_id = str(uuid4())
+        
+        job = {
+            "id": job_id,
+            "data": request.data,
+            "status": "queued",
+            "result": None
+        }
+        
+        job_queue.enqueue(job)
+        
+        return JobSubmitResponse(
+            job_id=job_id,
+            message="Job submitted successfully",
+            status_url=f"/api/job-status/{job_id}",
+            result_url=f"/api/results/{job_id}"
+        )
+    except Exception as e:
+        logger.error(f"Error submitting job: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/job-status/{job_id}", response_model=JobStatusResponse)
+async def get_job_status(job_id: str):
+    """
+    Get status of a submitted job.
+    
+    Args:
+        job_id: Job ID to check
+        
+    Returns:
+        Current job status
+    """
+    try:
+        from app import app
+        
+        job_queue = app.state.job_queue
+        job = job_queue.get_job(job_id)
+        
+        if job is None:
+            raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found")
+        
+        return JobStatusResponse(
+            job_id=job_id,
+            status=job["status"],
+            created_at="2024-01-01T00:00:00Z"  # TODO: Add timestamp
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting job status: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/results/{job_id}", response_model=JobResultResponse)
+async def get_job_result(job_id: str):
+    """
+    Get results of a completed job.
+    
+    Args:
+        job_id: Job ID to retrieve results for
+        
+    Returns:
+        Job results
+    """
+    try:
+        from app import app
+        
+        job_queue = app.state.job_queue
+        job = job_queue.get_job(job_id)
+        
+        if job is None:
+            raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found")
+        
+        if job["status"] != "completed":
+            raise HTTPException(
+                status_code=202,
+                detail=f"Job still {job['status']}"
+            )
+        
+        return JobResultResponse(
+            job_id=job_id,
+            status=job["status"],
+            results=job["result"]
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting job result: {e}")
+        raise HTTPException(status_code=500, detail=str(e))

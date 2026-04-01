@@ -1,0 +1,76 @@
+"""
+{{ project_name }} - Model Registry
+Central registry for managing multiple models.
+"""
+from typing import Dict, List, Optional
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class Model:
+    """Base model class for inference."""
+    
+    def __init__(self, name: str, path: str):
+        """
+        Initialize model.
+        
+        Args:
+            name: Model name
+            path: Path to model
+        """
+        self.name = name
+        self.path = path
+        self.model = None
+        self._load()
+    
+    def _load(self):
+        """Load model from disk."""
+        logger.info(f"Loading model '{self.name}' from {self.path}")
+        # TODO: Implement actual model loading
+        self.model = None
+        logger.info(f"Model '{self.name}' loaded")
+    
+    def predict(self, input_data):
+        """Run inference."""
+        if self.model is None:
+            raise RuntimeError(f"Model '{self.name}' not loaded")
+        
+        return {
+            "model": self.name,
+            "input": input_data,
+            "prediction": "sample_output",
+            "confidence": 0.95
+        }
+
+
+class ModelRegistry:
+    """Registry for managing multiple models."""
+    
+    def __init__(self):
+        """Initialize registry."""
+        self.models: Dict[str, Model] = {}
+    
+    def load_all_models(self):
+        """Load all configured models."""
+        from core.config import settings
+        
+        for model_name, model_config in settings.available_models.items():
+            try:
+                model = Model(model_name, model_config["path"])
+                self.models[model_name] = model
+                logger.info(f"✅ Loaded model: {model_name}")
+            except Exception as e:
+                logger.error(f"❌ Failed to load model '{model_name}': {e}")
+    
+    def get_model(self, name: str) -> Optional[Model]:
+        """Get model by name."""
+        return self.models.get(name)
+    
+    def has_model(self, name: str) -> bool:
+        """Check if model exists."""
+        return name in self.models
+    
+    def list_models(self) -> List[str]:
+        """Get list of all model names."""
+        return list(self.models.keys())

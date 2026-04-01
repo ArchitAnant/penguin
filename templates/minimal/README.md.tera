@@ -1,0 +1,85 @@
+# {{ project_name }}
+
+A minimal FastAPI-based ML API project.
+
+## Getting Started
+
+### Prerequisites
+- Python 3.8+
+- pip
+
+### Installation
+
+1. Create virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+3. Configure environment:
+```bash
+cp .env.example .env
+# Edit .env as needed
+```
+
+### Running the Application
+
+Start the development server:
+```bash
+python src/main.py
+```
+
+The API will be available at `http://localhost:8000`
+
+### API Endpoints
+
+- `GET /` - Root endpoint
+- `GET /api/health` - Health check
+- `POST /api/predict` - Run inference
+
+## Project Structure
+
+```
+{{ project_name }}/
+├── src/
+│   ├── main.py              # Application entry point
+│   ├── app.py               # FastAPI application factory
+│   ├── api/
+│   │   ├── routes.py        # API routes
+│   │   └── schemas.py       # Pydantic models
+│   ├── core/
+│   │   └── config.py        # Configuration
+│   └── models/
+│       └── model_1/
+│           ├── inference.py # Model inference
+│           └── utils.py     # Utilities
+├── requirements.txt         # Python dependencies
+├── .env.example             # Environment variables template
+├── Dockerfile               # Docker containerization
+└── README.md                # This file
+```
+
+## Development
+
+### Running with Reload
+```bash
+python src/main.py
+# Server runs with auto-reload enabled
+```
+
+### Docker
+
+Build and run with Docker:
+```bash
+docker build -t {{ project_name }} .
+docker run -p 8000:8000 {{ project_name }}
+```
+
+## License
+
+MIT
