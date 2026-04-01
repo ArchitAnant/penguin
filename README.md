@@ -282,9 +282,9 @@ src/
 ### PyTorch (`--framework torch`)
 
 Includes:
-- `torch==2.2.1`
-- `torchvision==0.17.1`
-- `numpy==1.24.3`
+- `torch==2.11.0`
+- `torchvision==0.26.0`
+- `numpy==2.4.4`
 
 **Example:**
 ```bash
@@ -296,9 +296,9 @@ penguin new torch-detector --template minimal --framework torch
 ### ONNX Runtime (`--framework onnx`)
 
 Includes:
-- `onnx==1.15.0`
-- `onnxruntime==1.17.1`
-- `numpy==1.24.3`
+- `onnx==1.21.0`
+- `onnxruntime==1.24.4`
+- `numpy==2.4.4`
 
 **Example:**
 ```bash
@@ -310,8 +310,8 @@ penguin new onnx-api --template multi-model --framework onnx
 ### TensorFlow Lite (`--framework tflite`)
 
 Includes:
-- `tensorflow==2.15.0`
-- `numpy==1.24.3`
+- `tensorflow==2.21.0`
+- `numpy==2.4.4`
 
 **Example:**
 ```bash
