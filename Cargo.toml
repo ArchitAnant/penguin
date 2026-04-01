@@ -2,6 +2,12 @@
 name = "penguin-ml"
 version = "0.1.0"
 edition = "2024"
+description = "CLI to scaffold production-ready FastAPI ML APIs"
+license = "MIT"
+repository = "https://github.com/yourusername/penguin-ml"
+readme = "README.md"
+keywords = ["cli", "fastapi", "machine-learning", "scaffolding", "mlops"]
+categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
 name = "penguin"
